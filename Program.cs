@@ -11,15 +11,6 @@ namespace VerificaMatrici
 
             for (int i = 0; i < matrice.GetLength(0); i++)
             {
-                for (int j = 0; j < matrice.GetLength(1); j++)
-                {
-                    riga1[j] = matrice[i, j];
-                }
-
-            }
-
-            for (int i = 0; i < matrice.GetLength(0); i++)
-            {
                 for(int j = 0; j < matrice.GetLength(1); j++)
                 {
                     riga1[j] = matrice[i, j];
@@ -30,10 +21,11 @@ namespace VerificaMatrici
         }
         static string trova(int[,] matrice, int r, int c)
         {
-            int R = 0;
+            int R = 0, C = 0;
             string alto = "Alto";
             string stessa = "Stessa";
             string basso = "Basso";
+            string trovato = "trovato";
 
             for(int i = 0; i < matrice.GetLength(0); i++)
             {
@@ -42,10 +34,15 @@ namespace VerificaMatrici
                     if (matrice[i,j] == 1)
                     {
                         R = j;
+                        C = i;
                     }
                 }
             }
 
+            if(r == R && c == C)
+            {
+                return trovato;
+            }
             if (r == R)
             {
                 return stessa;
@@ -64,18 +61,15 @@ namespace VerificaMatrici
             string lettera = "";
             string risultato = "";
 
-            for(int i = 0; i < matrice.GetLength(0); i++)
+            for (int i = 0; i < matrice.GetLength(1); i++)
             {
-                for (int j = 0; j < matrice.GetLength(1); j++)
+                lettera = matrice[r, i];
+
+                for (int k = 0; k < matrice.GetLength(1); k++)
                 {
-                    lettera = matrice[i, j];
-   
-                    for (int k = j; k < matrice.GetLength(1); k++)
+                    if (lettera == matrice[r, k] && i != k)
                     {
-                        if(lettera == matrice[i, j])
-                        {
-                            risultato = risultato + i;
-                        }
+                        risultato = risultato + i + "-";
                     }
                 }
             }
@@ -95,6 +89,7 @@ namespace VerificaMatrici
             Console.WriteLine(trova(M, riga, colonna));
 
             string[,] M2 = { { "m", "u", "t", "u", "s" }, { "d", "e", "d", "i", "t" }, { "n", "o", "m", "e", "n" }, { "c", "o", "c", "i", "s" } };
+            Console.WriteLine();
             Console.WriteLine(pattern(M2, riga));
         }
     }
